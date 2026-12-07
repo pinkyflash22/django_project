@@ -1,0 +1,23 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>{{ title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        <div class="field">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+            {% if field.help_text %}<p>{{ field.help_text }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="actions">
+            <button type="submit">Save teacher</button>
+            <a href="{% url 'teacher_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

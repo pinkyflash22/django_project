@@ -1,0 +1,16 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ teacher.name }}{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>{{ teacher.name }}</h1>
+    <dl>
+        <dt>Subject</dt><dd>{{ teacher.subject }}</dd>
+        <dt>Department</dt><dd>{{ teacher.department }}</dd>
+        <dt>Email</dt><dd>{{ teacher.email }}</dd>
+    </dl>
+    <div class="actions">
+        <a class="button" href="{% url 'teacher_update' teacher.pk %}">Edit teacher</a>
+        <a class="danger-link" href="{% url 'teacher_delete' teacher.pk %}">Delete teacher</a>
+    </div>
+</section>
+{% endblock %}

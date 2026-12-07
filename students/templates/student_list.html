@@ -1,0 +1,20 @@
+{% extends 'students/base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="heading"><h1>Students</h1><a class="button" href="{% url 'student_create' %}">Add student</a></div>
+<div class="table-wrapper">
+<table>
+<thead><tr><th scope="col">Name</th><th scope="col">Age</th><th scope="col">Course</th><th scope="col">Email</th><th scope="col">Actions</th></tr></thead>
+<tbody>
+{% for student in students %}
+<tr>
+<td>{{ student.name }}</td><td>{{ student.age }}</td><td>{{ student.course }}</td><td>{{ student.email }}</td>
+<td><div class="actions"><a href="{% url 'student_detail' student.pk %}">View</a><a href="{% url 'student_update' student.pk %}">Edit</a><a class="danger-link" href="{% url 'student_delete' student.pk %}">Delete</a></div></td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No students available. Add a student to get started.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

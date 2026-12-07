@@ -1,0 +1,18 @@
+{% extends 'students/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>School Information System</h1>
+<p class="intro">Welcome. Choose a section to view and manage student or teacher records.</p>
+<div class="portals">
+    <section class="card">
+        <h2>Students</h2>
+        <p class="intro">View student details, register new students, and keep their information up to date.</p>
+        <a class="button" href="{% url 'student_list' %}">Manage students</a>
+    </section>
+    <section class="card">
+        <h2>Teachers</h2>
+        <p class="intro">View teacher profiles, add teachers, and manage their subjects and departments.</p>
+        <a class="button" href="{% url 'teacher_list' %}">Manage teachers</a>
+    </section>
+</div>
+{% endblock %}
