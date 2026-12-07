@@ -32,8 +32,11 @@ SECRET_KEY = 'django-insecure-zm8up#-mv)17#q+p_n#h#uk^utc+qqk)hu*+sc#dxc@q%g01l+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    "student-teacher-management-zmv3.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 # Application definition
 
