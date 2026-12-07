@@ -13,7 +13,7 @@
     </dl>
     <div class="actions">
         <a class="icon-button primary" href="{% url 'teacher_update' teacher.pk %}" aria-label="Edit teacher" title="Edit teacher">{% include 'students/icon.html' with icon='edit' %}</a>
-        <a class="icon-button danger" href="{% url 'teacher_delete' teacher.pk %}" aria-label="Delete teacher" title="Delete teacher">{% include 'students/icon.html' with icon='trash' %}</a>
+        <a class="icon-button danger" href="{% url 'teacher_delete' teacher.pk %}" data-delete-name="{{ teacher.name }}" data-delete-type="teacher" aria-label="Delete teacher" title="Delete teacher">{% include 'students/icon.html' with icon='trash' %}</a>
     </div>
 </section>
 {% endblock %}

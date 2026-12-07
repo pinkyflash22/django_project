@@ -24,7 +24,7 @@ def teacher_create(request):
     form = TeacherForm(request.POST if request.method == 'POST' else None)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Teacher added successfully.')
+        messages.success(request, 'Teacher created successfully.')
         return redirect('teacher_list')
     return render(request, 'teachers/teacher_form.html', {'form': form, 'title': 'Add teacher'})
 

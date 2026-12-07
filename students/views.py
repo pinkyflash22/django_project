@@ -30,7 +30,7 @@ def student_create(request):
     form = StudentForm(request.POST if request.method == 'POST' else None)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Student added successfully.')
+        messages.success(request, 'Student created successfully.')
         return redirect('student_list')
     return render(request, 'students/student_form.html', {'form': form, 'title': 'Add student'})
 
