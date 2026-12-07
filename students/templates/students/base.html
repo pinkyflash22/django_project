@@ -71,7 +71,7 @@
 <body>
 {% include 'students/icons.html' %}
 <header class="topbar"><div class="topbar-inner">
-    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">{% include 'students/icon.html' with icon='school' %}</span><span>Campus<small>School information system</small></span></a>
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">{% include 'students/icon.html' with icon='school' %}</span><span>Chris Meneses<small>School information system</small></span></a>
     <nav aria-label="Main navigation">
         <a class="icon-button {% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'landing' or request.resolver_match.url_name == 'student_home' %}active{% endif %}" href="{% url 'home' %}" aria-label="Home" title="Home">{% include 'students/icon.html' with icon='home' %}</a>
         <a class="icon-button {% if '/students/' in request.path and request.resolver_match.url_name != 'student_home' %}active{% endif %}" href="{% url 'student_list' %}" aria-label="Students" title="Students">{% include 'students/icon.html' with icon='students' %}</a>
