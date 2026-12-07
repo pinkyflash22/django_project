@@ -8,4 +8,4 @@ class StudentForm(forms.ModelForm):
 
     class Meta:
         model = Student
-        fields = ['name', 'age', 'course', 'email']
+        fields = ['first_name', 'last_name', 'age', 'course', 'email']

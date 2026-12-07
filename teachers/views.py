@@ -8,7 +8,7 @@ from .models import Teacher
 
 @require_safe
 def teacher_list(request):
-    retrieve_teachers = Teacher.objects.order_by('name', 'pk')
+    retrieve_teachers = Teacher.objects.order_by('first_name', 'last_name', 'pk')
 
     return render(request, 'teachers/teacher_list.html', {'teachers': retrieve_teachers})
 

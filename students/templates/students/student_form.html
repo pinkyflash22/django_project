@@ -3,9 +3,15 @@
 {% block content %}
 <section class="card">
     <h1>{{ title }}</h1>
+    {% if form.instance.pk %}
+    <p>Student ID: <strong>{{ form.instance.student_id }}</strong></p>
+    {% else %}
+    <p>The student ID is assigned automatically when you save.</p>
+    {% endif %}
     <form method="post">
         {% csrf_token %}
         {{ form.non_field_errors }}
+        <div class="form-grid">
         {% for field in form %}
         <div class="field">
             {{ field.label_tag }}
@@ -14,9 +20,10 @@
             {% if field.help_text %}<p>{{ field.help_text }}</p>{% endif %}
         </div>
         {% endfor %}
+        </div>
         <div class="actions">
-            <button type="submit">Save student</button>
-            <a href="{% url 'student_list' %}">Cancel</a>
+            <button type="submit" class="icon-button primary" aria-label="Save student" title="Save student">{% include 'students/icon.html' with icon='check' %}</button>
+            <a class="icon-button " href="{% url 'student_list' %}" aria-label="Cancel" title="Cancel">{% include 'students/icon.html' with icon='close' %}</a>
         </div>
     </form>
 </section>

@@ -6,4 +6,4 @@ from .models import Teacher
 class TeacherForm(forms.ModelForm):
     class Meta:
         model = Teacher
-        fields = ['name', 'email', 'subject', 'department']
+        fields = ['first_name', 'last_name', 'email', 'subject', 'department']

@@ -14,7 +14,7 @@ def about(request):
 @require_safe
 def student_list(request):
     # return HttpResponse("Here is the list of students.")
-    retrieve_students = Student.objects.order_by('name', 'pk')
+    retrieve_students = Student.objects.order_by('first_name', 'last_name', 'pk')
 
     return render(request, 'student_list.html', {'students': retrieve_students})
 
